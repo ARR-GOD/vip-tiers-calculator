@@ -11,18 +11,28 @@ import Step5_Dashboard from './components/Step5_Dashboard';
 import StepChecklist from './components/StepChecklist';
 import StepReferral from './components/StepReferral';
 import { parseSampleData } from './data/sampleData';
-import { INITIAL_REFERRAL } from './data/defaults';
-import { normalizeProgram, normalizeMission, normalizeReward, normalizeTier } from './data/programDefaults';
-import { resizeAssignedTiers } from './utils/calculations';
-import { applyOnboardingDefaults } from './data/onboardingPresets';
-import { createProgramSaver, buildProgramSnapshot, programClientFields, programFolderKey, listCompanyPrograms, loadProgram, migrateProgramState, STATE_VERSION, DEFAULT_PROGRAM_NAME } from './utils/programStore';
+import {
+  INITIAL_REFERRAL,
+  normalizeProgram,
+  normalizeMission,
+  normalizeReward,
+  normalizeTier,
+  resizeAssignedTiers,
+  applyOnboardingDefaults,
+  migrateProgramState,
+  STATE_VERSION,
+  applyBrandDefaults,
+  applyCsmDefaults,
+  buildCsmOnboardingAnswers,
+  replayProgramOps,
+  isLaterThan,
+} from '@loyoly/program-engine';
+import { createProgramSaver, buildProgramSnapshot, programClientFields, programFolderKey, listCompanyPrograms, loadProgram, DEFAULT_PROGRAM_NAME } from './utils/programStore';
 import { isSelfServeFolder } from './utils/clientFolders';
 import { agencyMe, listAgencies, pendingCount, takePendingAgency, clearPendingAgency } from './utils/agencyStore';
 import { AgencyShell, AgencySignIn, AgencyNewPassword, AgencyLoading, AgencyBlocked } from './components/AgencyAccess';
 import AgenciesAdmin from './components/AgenciesAdmin';
 import { supabase, apiFetch, ALLOWED_DOMAIN, isTeamUser } from './lib/supabase';
-import { applyBrandDefaults } from './data/brandPresets';
-import { applyCsmDefaults, buildCsmOnboardingAnswers } from './data/csmPresets';
 import StepBrand_Analyzer from './components/StepBrand_Analyzer';
 import StepCSM_Selector from './components/StepCSM_Selector';
 import ClientSpace from './components/ClientSpace';
@@ -34,7 +44,6 @@ import { buildClientView, hasUnpublishedChanges, PAGE_OF_STEP, STEP_OF_PAGE, pag
 import { publishProgram, countToHandleByPage, listProgramActivity } from './utils/clientPortalStore';
 import { useProgramComments } from './utils/useProgramComments';
 import { useProgramActivity } from './utils/useProgramActivity';
-import { replayProgramOps, isLaterThan } from './utils/programOps';
 import { Building2 } from 'lucide-react';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;

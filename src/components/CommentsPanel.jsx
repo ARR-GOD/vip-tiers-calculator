@@ -3,7 +3,7 @@ import { MessageSquare, X, AlertCircle, PencilLine } from 'lucide-react';
 import CommentThread from './CommentThread';
 import { addCsmComment, editCsmComment, deleteCsmComment, setCommentResolved, countToHandleByPage } from '../utils/clientPortalStore';
 import { CLIENT_PAGES, pageItems, pageLabel } from '../utils/clientView';
-import { isLaterThan } from '../utils/programOps';
+import { isLaterThan } from '@loyoly/program-engine';
 
 // CSM side of the client portal: the comment threads (one tab per page, with
 // the number of client comments to handle; answer, resolve, edit or delete)

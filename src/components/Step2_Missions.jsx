@@ -1,10 +1,23 @@
 import { useState, useMemo } from 'react';
 import { Plus, Trash2, Crown, ChevronLeft, ChevronRight, ChevronDown, Sparkles } from 'lucide-react';
 import Tooltip from './Tooltip';
-import { computeCustomerScores, assignTiers, computeTierStats, computeMissionPointsByTier, computePurchasePoints, formatCompact } from '../utils/calculations';
-import { pointsModel, missionPoints, basePointsFromPoints } from '../utils/pointsModel';
-import { ENGAGEMENT_SCENARIOS } from '../data/defaults';
-import { MISSION_CATALOG, MISSION_CATEGORIES, ENGAGEMENT_LEVELS, RECOMMENDED_MISSION_IDS, recommendedMissions } from '../data/missionCatalog';
+import {
+  computeCustomerScores,
+  assignTiers,
+  computeTierStats,
+  computeMissionPointsByTier,
+  computePurchasePoints,
+  formatCompact,
+  pointsModel,
+  missionPoints,
+  basePointsFromPoints,
+  ENGAGEMENT_SCENARIOS,
+  MISSION_CATALOG,
+  MISSION_CATEGORIES,
+  ENGAGEMENT_LEVELS,
+  RECOMMENDED_MISSION_IDS,
+  recommendedMissions,
+} from '@loyoly/program-engine';
 
 const formatRate = rate => `${String(rate).replace('.', ',')}%`;
 

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildKit } from './brandKit';
-import { STATE_VERSION, migrateProgramState } from './programStore';
-import { normalizeProgram } from '../data/programDefaults';
+import { STATE_VERSION, migrateProgramState, normalizeProgram } from '@loyoly/program-engine';
 import { isEditableView, hasUnpublishedChanges, buildClientView } from './clientView';
 
 const analysis = {

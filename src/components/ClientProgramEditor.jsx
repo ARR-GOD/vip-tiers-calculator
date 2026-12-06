@@ -1,15 +1,36 @@
 import { useState, useId, cloneElement } from 'react';
 import { MessageSquare, Plus, Trash2, X } from 'lucide-react';
-import { pointsModel, missionPoints, basePointsFromPoints } from '../utils/pointsModel';
-import { rewardPointsCost, rewardBaseFromPoints, rewardMinPurchase, isBurnReward, isPerkReward } from '../utils/rewardModel';
-import { resolveReferral, formatReferralReward } from '../utils/referralModel';
-import { thresholdForBasis } from '../utils/calculations';
-import { MIN_TIERS, MAX_TIERS } from '../utils/programOps';
-import { MISSION_CATALOG, MISSION_CATEGORIES } from '../data/missionCatalog';
-import { DEFAULT_TIER_COLORS, DEFAULT_TIER_NAMES_FR, DEFAULT_TIER_NAMES_EN, REWARD_TYPES } from '../data/defaults';
-import { CMS_OPTIONS, CRM_OPTIONS, CRM_NONE, CRM_OTHER, POS_OPTIONS, cmsLabel, crmLabel, posLabel } from '../data/setupOptions';
-import { EARN_RATES } from '../utils/programOps';
-import { defaultEarnRate } from '../utils/pointsModel';
+import {
+  pointsModel,
+  missionPoints,
+  basePointsFromPoints,
+  rewardPointsCost,
+  rewardBaseFromPoints,
+  rewardMinPurchase,
+  isBurnReward,
+  isPerkReward,
+  resolveReferral,
+  formatReferralReward,
+  thresholdForBasis,
+  MIN_TIERS,
+  MAX_TIERS,
+  MISSION_CATALOG,
+  MISSION_CATEGORIES,
+  DEFAULT_TIER_COLORS,
+  DEFAULT_TIER_NAMES_FR,
+  DEFAULT_TIER_NAMES_EN,
+  REWARD_TYPES,
+  CMS_OPTIONS,
+  CRM_OPTIONS,
+  CRM_NONE,
+  CRM_OTHER,
+  POS_OPTIONS,
+  cmsLabel,
+  crmLabel,
+  posLabel,
+  EARN_RATES,
+  defaultEarnRate,
+} from '@loyoly/program-engine';
 
 // ════════════════════════════════════════════════════════════════════
 // Client program editor — the brand edits its published program

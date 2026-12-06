@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, SkipForward } from 'lucide-react';
-import { INDUSTRIES, PRICE_RANGES, GOALS } from '../data/defaults';
+import { INDUSTRIES, PRICE_RANGES, GOALS } from '@loyoly/program-engine';
 
 export default function Step0_ProgramSetup({ lang, answers, onComplete, onSkip }) {
   const t = lang === 'fr';
