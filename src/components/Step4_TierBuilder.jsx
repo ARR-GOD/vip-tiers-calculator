@@ -2,11 +2,28 @@ import { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import { Plus, Minus, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, ArrowRight, GripVertical } from 'lucide-react';
 import Tooltip from './Tooltip';
 import BenchmarkBadge from './BenchmarkBadge';
-import { computeCustomerScores, assignTiers, computeTierStats, computeTierFinancials, rewardCostByTier, formatCurrency, formatNumber, formatPercent, formatCompact, getSortedByMetric, metricForBasis, thresholdForBasis, thresholdForTierPct, thresholdKeyForBasis } from '../utils/calculations';
-import { pointsModel } from '../utils/pointsModel';
-import { isPerkReward, moveRewardWithin } from '../utils/rewardModel';
-import { DEFAULT_TIER_NAMES_FR, DEFAULT_TIER_NAMES_EN } from '../data/defaults';
-import { defaultTierUtilization } from '../data/programDefaults';
+import {
+  computeCustomerScores,
+  assignTiers,
+  computeTierStats,
+  computeTierFinancials,
+  rewardCostByTier,
+  formatCurrency,
+  formatNumber,
+  formatPercent,
+  formatCompact,
+  getSortedByMetric,
+  metricForBasis,
+  thresholdForBasis,
+  thresholdForTierPct,
+  thresholdKeyForBasis,
+  pointsModel,
+  isPerkReward,
+  moveRewardWithin,
+  DEFAULT_TIER_NAMES_FR,
+  DEFAULT_TIER_NAMES_EN,
+  defaultTierUtilization,
+} from '@loyoly/program-engine';
 
 // Tier cards share the row width; past CARD_MIN_WIDTH the row scrolls.
 const CARD_MIN_WIDTH = 300;

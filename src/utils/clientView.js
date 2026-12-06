@@ -8,8 +8,7 @@
 // program cleared of those (sanitizeProgram); the brand can then edit it
 // (utils/programOps.js) and the pages are rebuilt from it.
 
-import { buildSetupSheet } from './setupSheet';
-import { stableStringify } from './programStore';
+import { buildSetupSheet, stableStringify } from '@loyoly/program-engine';
 
 export const CLIENT_VIEW_VERSION = 2;
 

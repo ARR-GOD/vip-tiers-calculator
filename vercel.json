@@ -1,4 +1,5 @@
 {
+  "installCommand": "if [ -n \"$GH_PKG_TOKEN\" ]; then git config --global url.\"https://x-access-token:${GH_PKG_TOKEN}@github.com/\".insteadOf \"ssh://git@github.com/\"; fi; npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",

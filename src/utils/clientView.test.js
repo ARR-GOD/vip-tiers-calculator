@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { buildProgramDefaults } from '../data/programDefaults';
+import { buildProgramDefaults, applyProgramOp } from '@loyoly/program-engine';
 import { buildClientView, hasUnpublishedChanges, pageSections, pageItems, CLIENT_PAGES, isEditableView } from './clientView';
-import { applyProgramOp } from './programOps';
 
 const program = { ...buildProgramDefaults({ aov: 80, grossMargin: 61.7 }), customers: [{ customer_id: 'secret-customer', total_ordered_TTC: 999 }] };
 const view = buildClientView(program, { clientName: 'Brand A', brandLogo: 'https://cdn/logo.png' });

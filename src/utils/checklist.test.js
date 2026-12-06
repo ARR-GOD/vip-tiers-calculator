@@ -1,6 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { CHECKLIST_PHASES, CHECKLIST_STEPS, SETUP_CONDITIONS, GUIDES } from '../data/checklistTemplate';
-import { buildChecklist, checklistSetup, missingSetup, checklistRowPatch, patchChecklistRows, addChecklistRow, removeChecklistRow, checklistProgressByProgram, folderChecklist } from './checklist';
+import {
+  CHECKLIST_PHASES,
+  CHECKLIST_STEPS,
+  SETUP_CONDITIONS,
+  GUIDES,
+  buildChecklist,
+  checklistSetup,
+  missingSetup,
+  checklistProgressByProgram,
+  folderChecklist,
+} from '@loyoly/program-engine';
+import { checklistRowPatch, patchChecklistRows, addChecklistRow, removeChecklistRow } from './checklist';
 
 const keysOf = checklist => checklist.phases.flatMap(p => [...p.groups.flatMap(g => g.items), ...p.custom]).map(i => i.key);
 

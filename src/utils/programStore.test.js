@@ -1,8 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { migrateProgramState, STATE_VERSION, buildProgramSnapshot, newProgramRow, copyProgramRow, programClientFields, DEFAULT_PROGRAM_NAME } from './programStore';
-import { normalizeProgram, buildProgramDefaults } from '../data/programDefaults';
-import { missionPoints } from './pointsModel';
-import { rewardPointsCost } from './rewardModel';
+import {
+  migrateProgramState,
+  STATE_VERSION,
+  normalizeProgram,
+  buildProgramDefaults,
+  missionPoints,
+  rewardPointsCost,
+} from '@loyoly/program-engine';
+import { buildProgramSnapshot, newProgramRow, copyProgramRow, programClientFields, DEFAULT_PROGRAM_NAME } from './programStore';
 
 const v1 = (overrides = {}) => ({
   config: { tierBasis: 'spend', hasMissions: true },

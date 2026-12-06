@@ -1,9 +1,23 @@
 import { useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Tooltip from './Tooltip';
-import { formatCurrency, formatNumber } from '../utils/calculations';
-import { EARN_RATE_OPTIONS, defaultEarnRate, pointsModel } from '../utils/pointsModel';
-import { CMS_OPTIONS, CRM_OPTIONS, CRM_NONE, CRM_OTHER, POS_OPTIONS, INTERNATIONAL_GUIDE, CURRENCY_GUIDE, STORE_GUIDE, guideOf, posLabel } from '../data/setupOptions';
+import {
+  formatCurrency,
+  formatNumber,
+  EARN_RATE_OPTIONS,
+  defaultEarnRate,
+  pointsModel,
+  CMS_OPTIONS,
+  CRM_OPTIONS,
+  CRM_NONE,
+  CRM_OTHER,
+  POS_OPTIONS,
+  INTERNATIONAL_GUIDE,
+  CURRENCY_GUIDE,
+  STORE_GUIDE,
+  guideOf,
+  posLabel,
+} from '@loyoly/program-engine';
 
 export default function Step1_DataSettings({ config, setConfig, customers, settings, setSettings, lang, brandAnalysis, onboardingAnswers, onPrev, onNext }) {
   const t = lang === 'fr' ? FR : EN;

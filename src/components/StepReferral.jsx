@@ -1,9 +1,14 @@
 import { useMemo } from 'react';
 import { Users, UserPlus, Lightbulb, Sparkles } from 'lucide-react';
 import Tooltip from './Tooltip';
-import { formatNumber } from '../utils/calculations';
-import { getReferralBaseline } from '../data/defaults';
-import { referralRewardForAov, referralExpirationDays, resolveReferral, formatReferralReward } from '../utils/referralModel';
+import {
+  formatNumber,
+  getReferralBaseline,
+  referralRewardForAov,
+  referralExpirationDays,
+  resolveReferral,
+  formatReferralReward,
+} from '@loyoly/program-engine';
 
 export default function StepReferral({ referralConfig, setReferralConfig, lang, aov, customers, industry }) {
   const t = lang === 'fr';

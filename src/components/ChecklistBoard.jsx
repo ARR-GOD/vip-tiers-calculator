@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, Trash2, ExternalLink, AlertCircle, Check, Minus, ChevronDown, ChevronRight, StickyNote, ArrowRight } from 'lucide-react';
-import { CHECKLIST_STATUSES, CHECKLIST_OWNERS } from '../utils/checklist';
+import { CHECKLIST_STATUSES, CHECKLIST_OWNERS } from '@loyoly/program-engine';
 
 // ════════════════════════════════════════════════════════════════════
 // Launch checklist board — shared by the CSM step and the client portal

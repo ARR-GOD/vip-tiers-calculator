@@ -3,7 +3,7 @@ import { Search, Plus, Folder, Loader2, AlertCircle, ArrowRight, FolderOpen, Lis
 import { listPrograms } from '../utils/programStore';
 import { listCommentsToHandle } from '../utils/clientPortalStore';
 import { listChecklistProgress } from '../utils/checklistStore';
-import { folderChecklist } from '../utils/checklist';
+import { folderChecklist } from '@loyoly/program-engine';
 import { groupProgramsIntoFolders, isMyFolder, matchesFolderSearch, isSelfServeFolder } from '../utils/clientFolders';
 import { agencyNames } from '../utils/agencyStore';
 

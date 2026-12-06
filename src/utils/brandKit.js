@@ -2,8 +2,7 @@
 // Self-serve onboarding kit — the program a brand gets at /kit
 // ════════════════════════════════════════════════════════════════════
 
-import { applyBrandDefaults } from '../data/brandPresets';
-import { normalizeProgram } from '../data/programDefaults';
+import { applyBrandDefaults, normalizeProgram } from '@loyoly/program-engine';
 import { buildProgramSnapshot } from './programStore';
 import { buildClientView } from './clientView';
 

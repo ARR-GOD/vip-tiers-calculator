@@ -4,7 +4,7 @@
 // The brand goes through clientApi.checklist* (utils/clientPortalStore.js).
 
 import { supabase } from '../lib/supabase';
-import { CUSTOM_PREFIX, isCustomKey, checklistProgressByProgram } from './checklist';
+import { CUSTOM_PREFIX, isCustomKey, checklistProgressByProgram } from '@loyoly/program-engine';
 
 const unwrap = ({ data, error }) => {
   if (error) throw error;

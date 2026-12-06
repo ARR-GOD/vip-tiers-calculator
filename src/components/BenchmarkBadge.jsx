@@ -1,4 +1,4 @@
-import { getBenchmarkStatus, getBenchmarkColor, getBenchmarkReco, BENCHMARKS } from '../data/benchmarks';
+import { getBenchmarkStatus, getBenchmarkColor, getBenchmarkReco, BENCHMARKS } from '@loyoly/program-engine';
 
 export default function BenchmarkBadge({ benchmarkKey, value, lang }) {
   const status = getBenchmarkStatus(benchmarkKey, value);

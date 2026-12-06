@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChevronLeft, AlertCircle } from 'lucide-react';
 import ChecklistBoard from './ChecklistBoard';
-import { buildChecklist, checklistSetup, checklistRowPatch, patchChecklistRows, addChecklistRow, removeChecklistRow } from '../utils/checklist';
+import { buildChecklist, checklistSetup } from '@loyoly/program-engine';
+import { checklistRowPatch, patchChecklistRows, addChecklistRow, removeChecklistRow } from '../utils/checklist';
 import { saveChecklistItem, addChecklistTask, deleteChecklistTask, newTaskKey } from '../utils/checklistStore';
 import { useProgramChecklist } from '../utils/useProgramChecklist';
 

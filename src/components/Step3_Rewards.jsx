@@ -2,12 +2,20 @@ import { useState } from 'react';
 import { Plus, Trash2, ChevronLeft, ChevronRight, ChevronDown, RotateCcw } from 'lucide-react';
 import Tooltip from './Tooltip';
 import BenchmarkBadge from './BenchmarkBadge';
-import { REWARD_TYPES, REWARD_USAGE_OPTIONS, REWARD_CATALOG } from '../data/defaults';
-import { formatCurrency } from '../utils/calculations';
 import {
-  parseDiscountPct, rewardMinPurchase, rewardRealCost, rewardPointsCost,
-  rewardBaseFromPoints, isRealCostDerived, isBurnReward, DEFAULT_POINTS_PER_REWARD_EUR,
-} from '../utils/rewardModel';
+  REWARD_TYPES,
+  REWARD_USAGE_OPTIONS,
+  REWARD_CATALOG,
+  formatCurrency,
+  parseDiscountPct,
+  rewardMinPurchase,
+  rewardRealCost,
+  rewardPointsCost,
+  rewardBaseFromPoints,
+  isRealCostDerived,
+  isBurnReward,
+  DEFAULT_POINTS_PER_REWARD_EUR,
+} from '@loyoly/program-engine';
 
 // Catalog prices are expressed for 100 pts = 1 €: the € value, at the default
 // points price on the 1 pt/€ grid.

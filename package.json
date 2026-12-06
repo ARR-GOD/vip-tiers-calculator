@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "@loyoly/program-engine": "github:Thomas-guibs/loyoly-program-engine#v1.0.0",
     "@react-oauth/google": "^0.13.5",
     "@supabase/supabase-js": "^2.118.0",
     "@tailwindcss/vite": "^4.2.0",

@@ -7,21 +7,26 @@ missions, rewards, referral) from its customer export and estimate its economics
 - **API**: Vercel serverless functions (`api/`) — HubSpot clients, brand analysis (Claude), Fireflies
 - **Auth**: Google sign-in restricted to `@loyoly.io`, exchanged for a Supabase session
 - **Data**: every program is saved to Supabase (`vip_programs`) as you edit, shared by the whole team
+- **Calculation engine**: [`@loyoly/program-engine`](https://github.com/Thomas-guibs/loyoly-program-engine) (private repo, installed by git tag), shared with Partner OS. Presets, points, referral, reward costs, tiers, P&L per scenario, points CFO view, checklist and the program format live there, not in this repo. Any change to a calculation result is made in the engine and released as a new version.
+
+## Calculation engine
+
+`src/__golden__/` pins the results of 6 varied programs (`engine.golden.json`, identical to the engine's own fixture) and renders the 9 steps with them. If a figure changes after bumping the engine, that is a result change: check the engine CHANGELOG before updating the fixture (`npx vitest run -u`).
 
 ## Points model
 
-Points are never stored, only derived (`src/utils/pointsModel.js`):
+Points are never stored, only derived (engine `pointsModel`):
 
 - `settings.earnRate` — points per € spent (1, 5 or 10; follows the AOV rule — ≥ 50€ → 1, below → 10 — until chosen)
 - missions store `basePoints` and points rewards their price `pointsBase`, both on the 1 pt/€ grid (displayed = base × earn rate); tiers store € / order thresholds
 
-Saved programs carry a format version; `migrateProgramState` (`src/utils/programStore.js`) upgrades older ones without changing their figures.
+Saved programs carry a format version; `migrateProgramState` (engine) upgrades older ones without changing their figures.
 
 ## Setup sheet
 
 The Dashboard exports the program structure — points ratio, missions, points rewards, referral,
 VIP tiers and their perks — for Claude Cowork to configure it in Loyoly
-(`src/utils/setupSheet.js`): **Exporter la fiche de setup (PDF)** prints it through the browser
+(engine `buildSetupSheet`): **Exporter la fiche de setup (PDF)** prints it through the browser
 (text stays selectable), **Copier pour Claude** copies the same content as Markdown.
 
 ## Client space
@@ -63,7 +68,7 @@ npm install
 cp .env.example .env.local   # fill in the values
 npm run dev                  # front only (no /api)
 npm run dev:full             # front + /api through `vercel dev`
-npm test                     # unit tests (points model, calculations, migrations)
+npm test                     # unit tests + golden non-regression on the engine + 9-step render
 ```
 
 ## Supabase setup
@@ -87,4 +92,7 @@ production domain, preview domains if needed).
 ## Deployment (Vercel)
 
 Set the variables of `.env.example` in the Vercel project (Production + Preview).
+Add `GH_PKG_TOKEN` too: a GitHub fine-grained token with read access (Contents: Read) to
+`Thomas-guibs/loyoly-program-engine`. The `installCommand` of `vercel.json` uses it to install the
+private engine; without it the install fails.
 `VITE_*` values are baked into the front at build time: redeploy after changing them.

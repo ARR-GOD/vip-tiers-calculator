@@ -3,7 +3,7 @@ import { Upload, Lock, CheckCircle, Database, FileSpreadsheet, X, ChevronLeft, C
 import Papa from 'papaparse';
 import * as XLSX from 'xlsx';
 import { parseSampleData } from '../data/sampleData';
-import { formatCurrency, formatNumber } from '../utils/calculations';
+import { formatCurrency, formatNumber } from '@loyoly/program-engine';
 
 // Handles French/European number formats: "214,88", "39 591 758,20", "1.234,56"
 function parseEuroNumber(value) {

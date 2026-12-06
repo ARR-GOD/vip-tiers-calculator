@@ -6,14 +6,24 @@ import { toPng } from 'html-to-image';
 import Tooltip from './Tooltip';
 import SetupSheet from './SetupSheet';
 import {
-  computeCustomerScores, assignTiers, computeTierStats, computeNonMemberStats,
-  computeReferralEconomics, computePointsEconomy, rewardCostByTier, sumRewardCosts, realCostPerPoint,
-  formatCurrency, formatNumber, formatPercent, formatCompact,
-} from '../utils/calculations';
-import { pointsModel } from '../utils/pointsModel';
-import { ENGAGEMENT_SCENARIOS } from '../data/defaults';
-import { INITIAL_SETTINGS } from '../data/programDefaults';
-import { buildSetupSheet, setupSheetMarkdown } from '../utils/setupSheet';
+  computeCustomerScores,
+  assignTiers,
+  computeTierStats,
+  computeNonMemberStats,
+  computeReferralEconomics,
+  computePointsEconomy,
+  computeScenarioPnL,
+  realCostPerPoint,
+  formatCurrency,
+  formatNumber,
+  formatPercent,
+  formatCompact,
+  pointsModel,
+  ENGAGEMENT_SCENARIOS,
+  INITIAL_SETTINGS,
+  buildSetupSheet,
+  setupSheetMarkdown,
+} from '@loyoly/program-engine';
 
 const SCENARIOS = ['low', 'medium', 'high'].map(key => ({
   key,
@@ -61,30 +71,12 @@ export default function Step5_Dashboard({
     [referralConfig, settings.aov]
   );
 
-  // Single global participation rate applied to all scenarios.
-  //   CA loyalty   = totalCustomerRevenue × globalParticipation%
-  //   Coût rewards = tier reward costs × globalParticipation%  (+ referral cost × mult)
-  // Referral CA + cost scale with the scenario multiplier since engagement
-  // drives how many referrals actually happen.
-  const scenarioRows = useMemo(() => {
-    const part = globalParticipation / 100;
-    return SCENARIOS.map(s => {
-      const costs = sumRewardCosts(rewardCostByTier(
-        { rewards, tiers, tierStats, settings },
-        { scenarioMultiplier: s.mult, participation: part },
-      ));
-      const caLoyalty     = totalCustomerRevenue * part;
-      const caReferral    = referralEcon.revenuePerYear * s.mult;
-      const referralCost  = referralEcon.totalCostPerYear * s.mult;
-      const caTotal       = caLoyalty + caReferral;
-      const margin        = caTotal * (settings.grossMargin / 100);
-      const rewardsCost   = costs.totalCost + referralCost;
-      const netProfit     = margin - rewardsCost;
-      return { ...s,
-        caLoyalty, caReferral, caTotal, margin, rewardsCost, netProfit,
-        burnCost: costs.burnCost, perkCost: costs.perkCost };
-    });
-  }, [tierStats, rewards, settings, tiers, referralEcon, totalCustomerRevenue, globalParticipation]);
+  // P&L per scenario (one global participation rate), see computeScenarioPnL
+  // in @loyoly/program-engine. Labels come from SCENARIOS above.
+  const scenarioRows = useMemo(() => computeScenarioPnL({
+    rewards, tiers, tierStats, settings, referralEcon, totalCustomerRevenue,
+    participationRate: globalParticipation,
+  }).map((row, i) => ({ ...SCENARIOS[i], ...row })), [tierStats, rewards, settings, tiers, referralEcon, totalCustomerRevenue, globalParticipation]);
 
   const pointsEconomy = useMemo(
     () => computePointsEconomy(tierStats, tiers, missions, customMissions, settings, burnRate, activeMult),

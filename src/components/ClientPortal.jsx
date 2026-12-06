@@ -3,13 +3,12 @@ import { Loader2, AlertCircle, CheckCircle2, MessageSquare, Globe, KeyRound, Log
 import CommentThread from './CommentThread';
 import ClientProgramEditor from './ClientProgramEditor';
 import ChecklistBoard from './ChecklistBoard';
-import { buildChecklist, checklistSetup, checklistRowPatch, patchChecklistRows, addChecklistRow, removeChecklistRow } from '../utils/checklist';
+import { buildChecklist, checklistSetup, applyProgramOp, DEFAULT_TIER_COLORS } from '@loyoly/program-engine';
+import { checklistRowPatch, patchChecklistRows, addChecklistRow, removeChecklistRow } from '../utils/checklist';
 import { clientApi, normalizeComment } from '../utils/clientPortalStore';
 import { CLIENT_PAGES, pageSections, pageItems, pageLabel, isEditableView } from '../utils/clientView';
-import { applyProgramOp } from '../utils/programOps';
 import { normalizeAccessCode, isValidAccessCode, formatAccessCode } from '../utils/accessCode';
 import { getAnonSupabase } from '../lib/supabase';
-import { DEFAULT_TIER_COLORS } from '../data/defaults';
 
 // ════════════════════════════════════════════════════════════════════
 // Client portal — /client/<code>: the client's side of their program
